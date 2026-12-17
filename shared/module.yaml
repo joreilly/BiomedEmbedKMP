@@ -1,0 +1,38 @@
+product:
+  type: kmp/lib
+  platforms: [android, jvm]
+
+dependencies:
+  - $compose.runtime
+  - $compose.foundation
+  - $compose.material3
+  - $compose.ui
+  - $compose.components.resources
+  - $compose.preview
+  - $compose.hotReload.runtimeApi
+  - $libs.androidx.lifecycle.viewmodel.compose
+  - $libs.androidx.lifecycle.runtime.compose
+  - $kotlin.serialization.json
+
+# LiteRT-LM ships separate (non-KMP) Android and JVM artifacts with the same API,
+# so the engine wrapper lives in src@android and src@jvm.
+dependencies@android:
+  - $compose.uiTooling
+  - $libs.litertlm.android
+  - $libs.litert.npu.runtime.google.tensor
+
+dependencies@jvm:
+  - $libs.litertlm.jvm
+
+test-dependencies:
+  - $libs.kotlinx.coroutines.test
+
+settings:
+  kotlin:
+    serialization: enabled
+  compose:
+    enabled: true
+    resources:
+      packageName: dev.johnoreilly.biomedembed.resources
+      # Generate public accessors so other modules (and previews) can use Res.*
+      exposedAccessors: true

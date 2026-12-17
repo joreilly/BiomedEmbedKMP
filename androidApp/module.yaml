@@ -1,0 +1,15 @@
+product: android/app
+
+dependencies:
+  - //shared
+  - $libs.androidx.activity.compose
+  - $compose.preview
+  - $compose.uiTooling
+
+settings:
+  compose: enabled
+  android:
+    applicationId: dev.johnoreilly.biomedembed
+    namespace: dev.johnoreilly.biomedembed
+    # LiteRT-LM and the Tensor NPU runtime only matter on arm64 phones.
+    abiFilters: [arm64-v8a]
