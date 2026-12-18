@@ -11,6 +11,8 @@ with it and 20 labelled without it. It then scores each image by whether its emb
 positive or a negative text prompt, and shows AUC, TPR/FPR at an adjustable threshold, and a ROC curve.
 Nothing is trained, and nothing leaves the device.
 
+Related article: [Using EmbeddingGemma for Biomedicine with LiteRT-LM in a Compose Multiplatform app](https://johnoreilly.dev/posts/embeddinggemma-biomed-kmp/)
+
 > **Developer demo, not for clinical use.** EmbeddingGemma for Biomedicine produces embeddings only
 > and is not a medical device. See the
 > [HAI-DEF Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms) and
